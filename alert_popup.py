@@ -74,32 +74,47 @@ def load_gif(path):
 
 
 def main():
+    bg_dark = "#161618"
     root = tk.Tk()
-    root.title("PUT THE PHONE DOWN")
+    root.title("Doomscroll Guard")
+    root.configure(bg=bg_dark)
     root.attributes("-topmost", True)
     root.resizable(False, False)
 
     gif_path = pick_file("alert", (".gif",))
     frames, size = load_gif(gif_path) if gif_path else ([], (480, 300))
 
-    w = max(440, size[0])
-    h = size[1] + 46
+    w = max(460, size[0] + 24)
+    h = size[1] + 96
     x = (root.winfo_screenwidth() - w) // 2
     y = (root.winfo_screenheight() - h) // 2
     root.geometry(f"{w}x{h}+{x}+{y}")
 
-    display = tk.Label(root, font=("Segoe UI", 22, "bold"), bg="#111111")
-    display.pack(fill="both", expand=True)
+    tk.Label(
+        root,
+        text="CAUGHT YOU DOOMSCROLLING",
+        font=("Segoe UI", 13, "bold"),
+        bg=bg_dark,
+        fg="#f87171",
+        pady=8,
+    ).pack(fill="x")
+
+    display = tk.Label(root, font=("Segoe UI", 22, "bold"), bg=bg_dark)
+    display.pack(fill="both", expand=True, padx=12)
 
     tk.Button(
         root,
-        text="I put it down",
+        text="I put the phone down",
         font=("Segoe UI", 11, "bold"),
-        bg="#111111",
+        bg="#dc2626",
         fg="#ffffff",
+        activebackground="#b91c1c",
+        activeforeground="#ffffff",
+        relief="flat",
+        cursor="hand2",
         command=root.destroy,
         pady=8,
-    ).pack(fill="x")
+    ).pack(fill="x", padx=12, pady=10)
 
     i = 0
     colors = [("#ff1e1e", "#ffffff"), ("#ffd400", "#111111")]
